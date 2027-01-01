@@ -271,6 +271,13 @@ pub(crate) static COMMANDS: &[Command] = &[
         ["ctrl-shift-tab", "ctrl-pageup"],
         crate::workspace::PrevTab
     ),
+    // The tab used just before this one (MRU): goes back to it, and again to this one.
+    command!(
+        "prev_used_tab",
+        WORKSPACE,
+        ["ctrl-shift-b"],
+        crate::workspace::PrevUsedTab
+    ),
     // No keys by default: which ones other file managers use for the split differs, and everyone
     // who asked wanted to choose their own (#1960, #2055, #2278).
     command!("toggle_split", WORKSPACE, [], crate::workspace::ToggleSplit),

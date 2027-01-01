@@ -2843,6 +2843,24 @@ cmd.prev_tab:
   uk: Попередня вкладка
   sk: Predchádzajúca karta
   cs: Předchozí karta
+cmd.prev_used_tab:
+  en: Previous used tab
+  zh-TW: 上一個使用的分頁
+  zh-CN: 上一个使用的标签页
+  de: Zuletzt verwendete Registerkarte
+  es: Última pestaña usada
+  pt-BR: Última guia usada
+  ja: 最後に使用したタブ
+  ru: "Последняя использованная вкладка"
+  fr: "Dernier onglet utilisé"
+  ko: "마지막으로 사용한 탭"
+  th: "แท็บที่ใช้ล่าสุด"
+  vi: Thẻ vừa dùng gần nhất
+  it: Ultima scheda usata
+  pl: Ostatnio używana karta
+  uk: Остання використана вкладка
+  sk: Naposledy použitá karta
+  cs: Naposledy použitá karta
 cmd.toggle_split:
   en: Split into two panes, or back to one
   zh-TW: 分割成兩個窗格／取消分割

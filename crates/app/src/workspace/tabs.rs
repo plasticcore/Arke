@@ -12,9 +12,15 @@ use arke_core::{History, NavKind, NavPage};
 use gpui::{App, Context, Entity, Focusable, KeyDownEvent, Window};
 
 use super::sides::{Pair, Slot};
-use super::{CloseTab, NewTab, NewWindow, NextTab, PrevTab, ReopenClosedTab, Tab, Workspace, home};
+use super::{
+    CloseTab, NewTab, NewWindow, NextTab, PrevTab, PrevUsedTab, ReopenClosedTab, Tab, Workspace,
+    home,
+};
 use crate::explorer::{Explorer, Printers};
 use crate::settings::{SessionPage, SessionSearch, SessionTab, SettingsStore};
+
+/// Tabs kept for "Previous used tab": enough to skip the ones closed since.
+const RECENT_TABS_MAX: usize = 32;
 
 /// What a pane takes with it when its tab comes back, reopened or in another window.
 pub(super) struct KeptPane {
@@ -1031,6 +1037,41 @@ impl Workspace {
 
     pub(super) fn prev_tab(&mut self, _: &PrevTab, window: &mut Window, cx: &mut Context<Self>) {
         self.step_tab(false, window, cx);
+    }
+
+    /// Remembers the tab in use as the most recently used one, first in `recent_tabs`. Called
+    /// wherever the active pane may change (`note_active`), so every way of switching tabs counts.
+    pub(super) fn note_tab_used(&mut self) {
+        let Some(tab) = self.tabs.get(self.active) else {
+            return;
+        };
+        let id = tab.id;
+        self.recent_tabs.retain(|&used| used != id);
+        self.recent_tabs.insert(0, id);
+        self.recent_tabs.truncate(RECENT_TABS_MAX);
+    }
+
+    /// The most recently used tab still open other than the one in use: where "Previous used
+    /// tab" goes. Pressing it again goes back, as the tab left takes its place at the front.
+    fn previous_used_tab(&self) -> Option<usize> {
+        let current = self.tabs.get(self.active)?.id;
+        self.recent_tabs
+            .iter()
+            .copied()
+            .filter(|&id| id != current)
+            .find_map(|id| self.tabs.iter().position(|tab| tab.id == id))
+    }
+
+    /// The tab used before this one (Ctrl+Shift+B by default), and back again.
+    pub(super) fn prev_used_tab(
+        &mut self,
+        _: &PrevUsedTab,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if let Some(ix) = self.previous_used_tab() {
+            self.activate(ix, window, cx);
+        }
     }
 
     /// The next or previous tab, around the ends, of the strip in use.

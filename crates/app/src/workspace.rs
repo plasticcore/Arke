@@ -128,6 +128,8 @@ actions!(
         CloseTab,
         NextTab,
         PrevTab,
+        /// The tab that was in use before this one, back and forth (MRU).
+        PrevUsedTab,
         ReopenClosedTab,
         /// Two panes beside each other, or back to one: the split button (#1960; no key by
         /// default, nor for the two after it).
@@ -491,6 +493,9 @@ pub(crate) struct Workspace {
     window_title: String,
     /// The active tab's shared preview at the last render (split view with the preview on).
     shared_preview: Option<crate::explorer::SharedPreview>,
+    /// Tabs that were shown lately, the one in use first, each once: "Previous used tab" goes to
+    /// the first of them that is still open and isn't the one in use (`tabs.rs` keeps it).
+    recent_tabs: Vec<u64>,
     /// The panes drawn last frame ([`Self::sync_panes`]): one that isn't any more is told so.
     panes_drawn: Vec<gpui::WeakEntity<Explorer>>,
     /// What the active tab showed last frame, as the place that takes the keyboard there (the
@@ -751,6 +756,7 @@ impl Workspace {
             last_viewport_width: crate::theme::scaled_px(1200.),
             window_title: String::new(),
             shared_preview: None,
+            recent_tabs: Vec::new(),
             panes_drawn: Vec::new(),
             content_keys: None,
             _appearance: appearance,

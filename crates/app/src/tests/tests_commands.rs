@@ -7,6 +7,7 @@
 
 use std::collections::BTreeSet;
 
+use super::kit::open_tabs;
 use super::*;
 use crate::commands::{COMMANDS, Overrides};
 use crate::palette::LocationPalette;
@@ -483,6 +484,38 @@ fn tab_can_be_recorded(cx: &mut TestAppContext) {
     cx.run_until_parked();
     assert_eq!(recording(cx), None);
     assert_eq!(shortcuts(cx)["go_up"], ["tab"]);
+}
+
+/// The previous-used-tab command can be given another key in Settings › Keyboard shortcuts, and
+/// that key jumps back to the tab used before this one at once.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn the_previous_used_tab_key_can_be_changed_in_settings(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    for dir in [r"C:\a", r"C:\b"] {
+        fs.insert_many(dir, 1);
+    }
+    let (ws, cx) = setup_workspace(cx, fs, r"C:\a");
+    let first = ws.update(cx, |ws, _| ws.active_view().clone());
+    wait_until(cx, &first, "load", loaded(r"C:\a"));
+    open_tabs(&ws, cx, &[r"C:\b"]);
+
+    let query = t!("cmd.prev_used_tab").into_owned();
+    open_shortcuts(cx, &query);
+    click(cx, "shortcut-key-prev_used_tab");
+    assert_eq!(recording(cx), Some(("prev_used_tab", false)));
+    cx.simulate_keystrokes("ctrl-alt-j");
+    cx.run_until_parked();
+    assert_eq!(recording(cx), None);
+    assert_eq!(
+        shortcuts(cx),
+        Overrides::from([("prev_used_tab".to_owned(), vec!["ctrl-alt-j".to_owned()])])
+    );
+
+    // Settings is a tab of its own, opened from B: the tab used before this one is B.
+    cx.simulate_keystrokes("ctrl-alt-j");
+    cx.run_until_parked();
+    assert_eq!(current(&ws, cx), PathBuf::from(r"C:\b"));
 }
 
 /// #883: a letter with Ctrl+Shift is recorded and shown as before.

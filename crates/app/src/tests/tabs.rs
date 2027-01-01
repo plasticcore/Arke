@@ -149,6 +149,44 @@ fn ctrl_tab_and_ctrl_shift_tab_cycle_in_tab_order_and_wrap(cx: &mut TestAppConte
     });
 }
 
+/// Ctrl+Shift+B goes to the tab used just before the one in use, whatever the tab order, and
+/// pressing it again goes back. A tab of that history closed since is skipped.
+#[gpui::test]
+fn prev_used_tab_goes_back_to_the_last_tab_used_and_again(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    for dir in [r"C:\a", r"C:\b", r"C:\c"] {
+        fs.insert_many(dir, 1);
+    }
+    let (ws, cx) = setup_workspace(cx, fs, r"C:\a");
+    let first = ws.update(cx, |ws, _| ws.active_view().clone());
+    wait_until(cx, &first, "load", loaded(r"C:\a"));
+    open_tabs(&ws, cx, &[r"C:\b", r"C:\c"]);
+    // Used in order A, C, B: the tab used before B is A, not C as Ctrl+Shift+Tab would give.
+    cx.simulate_keystrokes("ctrl-1");
+    cx.run_until_parked();
+    cx.simulate_keystrokes("ctrl-2");
+    cx.run_until_parked();
+    assert_eq!(active(&ws, cx), 1);
+
+    cx.simulate_keystrokes("ctrl-shift-b");
+    cx.run_until_parked();
+    assert_eq!(active(&ws, cx), 0, "back to A");
+    cx.simulate_keystrokes("ctrl-shift-b");
+    cx.run_until_parked();
+    assert_eq!(active(&ws, cx), 1, "and back to B");
+
+    // A closed since: the tab used before it is next.
+    ws.update_in(cx, |ws, window, cx| ws.close_tab(0, window, cx));
+    cx.run_until_parked();
+    assert_eq!(active(&ws, cx), 0, "B stays in front, now at index 0");
+    cx.simulate_keystrokes("ctrl-shift-b");
+    cx.run_until_parked();
+    ws.update(cx, |ws, cx| {
+        assert_eq!(ws.active, 1);
+        assert_eq!(tab_paths(ws, cx)[ws.active], Some(p(r"C:\c")));
+    });
+}
+
 #[gpui::test]
 fn pinned_tabs_stay_first_and_survive_bulk_closes(cx: &mut TestAppContext) {
     let fs = FakeFs::new();

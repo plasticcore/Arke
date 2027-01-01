@@ -199,6 +199,7 @@ impl Render for Workspace {
             .on_action(cx.listener(Self::reopen_closed_tab))
             .on_action(cx.listener(Self::next_tab))
             .on_action(cx.listener(Self::prev_tab))
+            .on_action(cx.listener(Self::prev_used_tab))
             .on_action(cx.listener(|this, _: &ToggleSplit, window, cx| {
                 this.toggle_split_here(window, cx);
             }))

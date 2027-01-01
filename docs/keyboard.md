@@ -261,6 +261,7 @@ the keyboard on its first button: Retry, or Sign in.
 | Ctrl+Shift+T | Reopen the closed tab |
 | Ctrl+Tab or Ctrl+Page Down | Next tab |
 | Ctrl+Shift+Tab or Ctrl+Page Up | Previous tab |
+| Ctrl+Shift+B | Previous used tab: go back to the tab you were on before this one; press it again to return |
 | Ctrl+1 … Ctrl+8 | Tab 1 to 8 |
 | Ctrl+9 | Last tab |
 
