@@ -363,6 +363,64 @@ fn sorting_happens_in_background_and_keeps_selection(cx: &mut TestAppContext) {
     });
 }
 
+/// Ctrl+Alt+1..4 sort by name, date modified, type and size; Ctrl+Alt+5 and 6 group by type and
+/// date modified; Ctrl+Alt+0 stops grouping.
+#[gpui::test]
+fn sort_and_group_shortcuts(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    fs.insert_dir(
+        r"C:\s",
+        vec![file("b.txt", 30), file("a.txt", 10), dir("sub")],
+    );
+    let (view, cx) = setup(cx, fs, Arc::default(), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    let sorted = |v: &Explorer| (v.sort.column, v.sort.ascending);
+    let grouped = |v: &Explorer| {
+        let grouping = v.group_choice();
+        (grouping.on, grouping.by)
+    };
+
+    cx.simulate_keystrokes("ctrl-alt-2");
+    assert_eq!(
+        view.read_with(cx, |v, _| sorted(v)),
+        (SortColumn::Modified, false)
+    );
+    cx.simulate_keystrokes("ctrl-alt-3");
+    assert_eq!(
+        view.read_with(cx, |v, _| sorted(v)),
+        (SortColumn::Type, true)
+    );
+    cx.simulate_keystrokes("ctrl-alt-4");
+    assert_eq!(
+        view.read_with(cx, |v, _| sorted(v)),
+        (SortColumn::Size, false)
+    );
+    cx.simulate_keystrokes("ctrl-alt-1");
+    assert_eq!(
+        view.read_with(cx, |v, _| sorted(v)),
+        (SortColumn::Name, true)
+    );
+    // The column already sorted by turns the other way, as in the Sort panel.
+    cx.simulate_keystrokes("ctrl-alt-1");
+    assert_eq!(
+        view.read_with(cx, |v, _| sorted(v)),
+        (SortColumn::Name, false)
+    );
+
+    cx.simulate_keystrokes("ctrl-alt-5");
+    assert_eq!(
+        view.read_with(cx, |v, _| grouped(v)),
+        (true, Some(SortColumn::Type))
+    );
+    cx.simulate_keystrokes("ctrl-alt-6");
+    assert_eq!(
+        view.read_with(cx, |v, _| grouped(v)),
+        (true, Some(SortColumn::Modified))
+    );
+    cx.simulate_keystrokes("ctrl-alt-0");
+    assert_eq!(view.read_with(cx, |v, _| grouped(v)).0, false);
+}
+
 #[gpui::test]
 fn watcher_changes_update_list_incrementally(cx: &mut TestAppContext) {
     let fs = FakeFs::new();

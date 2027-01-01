@@ -296,6 +296,20 @@ actions!(
         CollapseAllGroups,
         /// Expands every group of the list (no key by default, #489).
         ExpandAllGroups,
+        /// Ctrl+Alt+1: sort by name, as picking the Name column in the Sort panel does.
+        SortByName,
+        /// Ctrl+Alt+2: sort by date modified.
+        SortByModified,
+        /// Ctrl+Alt+3: sort by type.
+        SortByType,
+        /// Ctrl+Alt+4: sort by size.
+        SortBySize,
+        /// Ctrl+Alt+5: group the list by type.
+        GroupByType,
+        /// Ctrl+Alt+6: group the list by date modified.
+        GroupByModified,
+        /// Ctrl+Alt+0: stop grouping the list.
+        GroupNone,
         /// Ctrl+numpad plus: sizes every Details column to fit what it shows, as Explorer does.
         FitColumns,
         /// Ctrl+Shift+C: quoted paths of the selection, one per line, or the current folder if

@@ -607,6 +607,51 @@ pub(crate) static COMMANDS: &[Command] = &[
         ["ctrl-shift-9"],
         crate::explorer::ViewPhotos
     ),
+    // Ctrl+Alt+1..4 sort by name, date modified, type and size; Ctrl+Alt+5 and 6 group by type
+    // and date modified; Ctrl+Alt+0 stops grouping. As picking them in the Sort panel, a column
+    // already sorted by turns the other way.
+    command!(
+        "sort_by_name",
+        EXPLORER,
+        ["ctrl-alt-1"],
+        crate::explorer::SortByName
+    ),
+    command!(
+        "sort_by_modified",
+        EXPLORER,
+        ["ctrl-alt-2"],
+        crate::explorer::SortByModified
+    ),
+    command!(
+        "sort_by_type",
+        EXPLORER,
+        ["ctrl-alt-3"],
+        crate::explorer::SortByType
+    ),
+    command!(
+        "sort_by_size",
+        EXPLORER,
+        ["ctrl-alt-4"],
+        crate::explorer::SortBySize
+    ),
+    command!(
+        "group_by_type",
+        EXPLORER,
+        ["ctrl-alt-5"],
+        crate::explorer::GroupByType
+    ),
+    command!(
+        "group_by_modified",
+        EXPLORER,
+        ["ctrl-alt-6"],
+        crate::explorer::GroupByModified
+    ),
+    command!(
+        "group_none",
+        EXPLORER,
+        ["ctrl-alt-0"],
+        crate::explorer::GroupNone
+    ),
     command!("toggle_tree", EXPLORER, [], crate::explorer::ToggleTree),
     command!("select_all", LISTS, ["ctrl-a"], crate::explorer::SelectAll),
     // Ctrl+numpad plus, as in Explorer: every Details column to fit its content. The numpad key

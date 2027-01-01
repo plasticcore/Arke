@@ -588,6 +588,76 @@ impl Explorer {
         self.set_sort(sort, cx);
     }
 
+    /// Ctrl+Alt+1: sort by name, as picking the Name column in the Sort panel does.
+    pub(super) fn sort_by_name(
+        &mut self,
+        _: &super::SortByName,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_sort_column(SortColumn::Name, cx);
+    }
+
+    /// Ctrl+Alt+2: sort by date modified.
+    pub(super) fn sort_by_modified(
+        &mut self,
+        _: &super::SortByModified,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_sort_column(SortColumn::Modified, cx);
+    }
+
+    /// Ctrl+Alt+3: sort by type.
+    pub(super) fn sort_by_type(
+        &mut self,
+        _: &super::SortByType,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_sort_column(SortColumn::Type, cx);
+    }
+
+    /// Ctrl+Alt+4: sort by size.
+    pub(super) fn sort_by_size(
+        &mut self,
+        _: &super::SortBySize,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_sort_column(SortColumn::Size, cx);
+    }
+
+    /// Ctrl+Alt+5: group the list by type, as "Group by › Type" in the Sort panel does.
+    pub(super) fn group_by_type(
+        &mut self,
+        _: &super::GroupByType,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_group_by(Some(SortColumn::Type), cx);
+    }
+
+    /// Ctrl+Alt+6: group the list by date modified.
+    pub(super) fn group_by_modified(
+        &mut self,
+        _: &super::GroupByModified,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_group_by(Some(SortColumn::Modified), cx);
+    }
+
+    /// Ctrl+Alt+0: stop grouping the list, as "Group by › None" in the Sort panel does.
+    pub(super) fn group_none(
+        &mut self,
+        _: &super::GroupNone,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.pick_group_off(cx);
+    }
+
     /// Ascending or Descending picked: the primary key turns that way; any further keys stay, as
     /// with Shift+click on the primary header.
     pub(super) fn pick_sort_direction(&mut self, ascending: bool, cx: &mut Context<Self>) {

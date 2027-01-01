@@ -138,6 +138,22 @@ selection brings the current column back into view. Shift+mouse wheel scrolls to
 Columns view, "Expand folders in the list", "Collapse all groups" and "Expand all groups" have no
 key by default; use the command palette or assign a key in Settings.
 
+## Sort and group
+
+| Keys | Action |
+| --- | --- |
+| Ctrl+Alt+1 | Sort by name |
+| Ctrl+Alt+2 | Sort by date modified |
+| Ctrl+Alt+3 | Sort by type |
+| Ctrl+Alt+4 | Sort by size |
+| Ctrl+Alt+5 | Group by type |
+| Ctrl+Alt+6 | Group by date modified |
+| Ctrl+Alt+0 | No grouping: show the list without groups |
+
+Sorting by the column already sorted by turns the other way, as picking it in the Sort panel does.
+The grouping is the folder's own, as when picked in the Sort panel, and is remembered for the
+folder.
+
 ## Sidebar
 
 Press F6 to move into the sidebar. A cursor starts on the row for the folder you are in, and a

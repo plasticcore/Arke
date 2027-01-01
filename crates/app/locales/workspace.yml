@@ -3923,6 +3923,132 @@ cmd.view_photos:
   uk: Подання «Фотографії»
   sk: Zobrazenie fotografií
   cs: Zobrazení Fotografie
+cmd.sort_by_name:
+  en: Sort by name
+  zh-TW: 依名稱排序
+  zh-CN: 按名称排序
+  de: Nach Name sortieren
+  es: Ordenar por nombre
+  pt-BR: Ordenar por nome
+  ja: 名前で並べ替え
+  ru: "Сортировать по имени"
+  fr: "Trier par nom"
+  ko: "이름순 정렬"
+  th: "เรียงตามชื่อ"
+  vi: Sắp xếp theo tên
+  it: Ordina per nome
+  pl: Sortuj według nazwy
+  uk: Сортувати за ім’ям
+  sk: Zoradiť podľa názvu
+  cs: Seřadit podle názvu
+cmd.sort_by_modified:
+  en: Sort by date modified
+  zh-TW: 依修改日期排序
+  zh-CN: 按修改日期排序
+  de: Nach Änderungsdatum sortieren
+  es: Ordenar por fecha de modificación
+  pt-BR: Ordenar por data de modificação
+  ja: 更新日時で並べ替え
+  ru: "Сортировать по дате изменения"
+  fr: "Trier par date de modification"
+  ko: "수정한 날짜순 정렬"
+  th: "เรียงตามวันที่แก้ไข"
+  vi: Sắp xếp theo ngày sửa đổi
+  it: Ordina per data modifica
+  pl: Sortuj według daty modyfikacji
+  uk: Сортувати за датою змінення
+  sk: Zoradiť podľa dátumu úpravy
+  cs: Seřadit podle data změny
+cmd.sort_by_type:
+  en: Sort by type
+  zh-TW: 依類型排序
+  zh-CN: 按类型排序
+  de: Nach Typ sortieren
+  es: Ordenar por tipo
+  pt-BR: Ordenar por tipo
+  ja: 種類で並べ替え
+  ru: "Сортировать по типу"
+  fr: "Trier par type"
+  ko: "종류순 정렬"
+  th: "เรียงตามชนิด"
+  vi: Sắp xếp theo loại
+  it: Ordina per tipo
+  pl: Sortuj według typu
+  uk: Сортувати за типом
+  sk: Zoradiť podľa typu
+  cs: Seřadit podle typu
+cmd.sort_by_size:
+  en: Sort by size
+  zh-TW: 依大小排序
+  zh-CN: 按大小排序
+  de: Nach Größe sortieren
+  es: Ordenar por tamaño
+  pt-BR: Ordenar por tamanho
+  ja: サイズで並べ替え
+  ru: "Сортировать по размеру"
+  fr: "Trier par taille"
+  ko: "크기순 정렬"
+  th: "เรียงตามขนาด"
+  vi: Sắp xếp theo kích cỡ
+  it: Ordina per dimensione
+  pl: Sortuj według rozmiaru
+  uk: Сортувати за розміром
+  sk: Zoradiť podľa veľkosti
+  cs: Seřadit podle velikosti
+cmd.group_by_type:
+  en: Group by type
+  zh-TW: 依類型分組
+  zh-CN: 按类型分组
+  de: Nach Typ gruppieren
+  es: Agrupar por tipo
+  pt-BR: Agrupar por tipo
+  ja: 種類でグループ化
+  ru: "Группировать по типу"
+  fr: "Grouper par type"
+  ko: "종류별로 그룹화"
+  th: "จัดกลุ่มตามชนิด"
+  vi: Nhóm theo loại
+  it: Raggruppa per tipo
+  pl: Grupuj według typu
+  uk: Групувати за типом
+  sk: Zoskupiť podľa typu
+  cs: Seskupit podle typu
+cmd.group_by_modified:
+  en: Group by date modified
+  zh-TW: 依修改日期分組
+  zh-CN: 按修改日期分组
+  de: Nach Änderungsdatum gruppieren
+  es: Agrupar por fecha de modificación
+  pt-BR: Agrupar por data de modificação
+  ja: 更新日時でグループ化
+  ru: "Группировать по дате изменения"
+  fr: "Grouper par date de modification"
+  ko: "수정한 날짜별로 그룹화"
+  th: "จัดกลุ่มตามวันที่แก้ไข"
+  vi: Nhóm theo ngày sửa đổi
+  it: Raggruppa per data modifica
+  pl: Grupuj według daty modyfikacji
+  uk: Групувати за датою змінення
+  sk: Zoskupiť podľa dátumu úpravy
+  cs: Seskupit podle data změny
+cmd.group_none:
+  en: No grouping
+  zh-TW: 不分組
+  zh-CN: 不分组
+  de: Nicht gruppieren
+  es: Sin agrupar
+  pt-BR: Sem agrupamento
+  ja: グループ化しない
+  ru: "Не группировать"
+  fr: "Sans regroupement"
+  ko: "그룹화 안 함"
+  th: "ไม่จัดกลุ่ม"
+  vi: Không nhóm
+  it: Nessun raggruppamento
+  pl: Bez grupowania
+  uk: Без групування
+  sk: Bez zoskupenia
+  cs: Bez seskupení
 cmd.toggle_tree:
   en: Expand folders in the list
   zh-TW: 在清單中展開資料夾
