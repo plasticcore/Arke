@@ -13,8 +13,8 @@ use gpui::{App, Context, Entity, Focusable, KeyDownEvent, Window};
 
 use super::sides::{Pair, Slot};
 use super::{
-    CloseTab, NewTab, NewWindow, NextTab, PrevTab, PrevUsedTab, ReopenClosedTab, Tab, Workspace,
-    home,
+    CloseOtherTabs, CloseTab, NewTab, NewWindow, NextTab, PrevTab, PrevUsedTab, ReopenClosedTab,
+    Tab, Workspace, home,
 };
 use crate::explorer::{Explorer, Printers};
 use crate::settings::{SessionPage, SessionSearch, SessionTab, SettingsStore};
@@ -968,6 +968,19 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         self.close_side(self.active, window, cx);
+    }
+
+    /// Ctrl+Alt+W: keeps this tab and closes the other tabs of its strip. Pinned tabs stay, and
+    /// the closed tabs can be reopened with Ctrl+Shift+T, as with the tab menu's "Close other
+    /// tabs" on this tab.
+    pub(super) fn close_other_active(
+        &mut self,
+        _: &CloseOtherTabs,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let keep = self.active;
+        self.close_other_tabs(keep, window, cx);
     }
 
     /// Closes the active side of a split tab (Ctrl+Shift+T brings it back as a tab of its own),

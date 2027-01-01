@@ -188,6 +188,37 @@ fn prev_used_tab_goes_back_to_the_last_tab_used_and_again(cx: &mut TestAppContex
 }
 
 #[gpui::test]
+fn close_other_tabs_keeps_the_active_one_and_pinned_tabs(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    for dir in [r"C:\a", r"C:\b", r"C:\c", r"C:\d"] {
+        fs.insert_many(dir, 1);
+    }
+    let (ws, cx) = setup_workspace(cx, fs, r"C:\a");
+    let first = ws.update(cx, |ws, _| ws.active_view().clone());
+    wait_until(cx, &first, "load", loaded(r"C:\a"));
+    open_tabs(&ws, cx, &[r"C:\b", r"C:\c", r"C:\d"]);
+    ws.update(cx, |ws, cx| ws.toggle_pin(0, cx));
+
+    // Switch to C, then Ctrl+Alt+W: the pinned tab A and the active tab C stay.
+    cx.simulate_keystrokes("ctrl-3");
+    cx.run_until_parked();
+    ws.update(cx, |ws, cx| {
+        assert_eq!(tab_paths(ws, cx)[ws.active], Some(p(r"C:\c")));
+    });
+    cx.simulate_keystrokes("ctrl-alt-w");
+    cx.run_until_parked();
+    ws.update(cx, |ws, cx| {
+        assert_eq!(tab_paths(ws, cx), [Some(p(r"C:\a")), Some(p(r"C:\c"))]);
+        assert_eq!(tab_paths(ws, cx)[ws.active], Some(p(r"C:\c")));
+    });
+
+    // The closed tabs can still be reopened.
+    cx.simulate_keystrokes("ctrl-shift-t");
+    cx.run_until_parked();
+    ws.update(cx, |ws, cx| assert_eq!(tab_paths(ws, cx).len(), 3));
+}
+
+#[gpui::test]
 fn pinned_tabs_stay_first_and_survive_bulk_closes(cx: &mut TestAppContext) {
     let fs = FakeFs::new();
     for dir in [r"C:\a", r"C:\b", r"C:\c", r"C:\d"] {

@@ -253,6 +253,13 @@ pub(crate) static COMMANDS: &[Command] = &[
         ["ctrl-w", "ctrl-f4"],
         crate::workspace::CloseTab
     ),
+    // Close other tabs on this tab's strip, pinned tabs stay. Works on the active tab.
+    command!(
+        "close_other_tabs",
+        WORKSPACE,
+        ["ctrl-alt-w"],
+        crate::workspace::CloseOtherTabs
+    ),
     command!(
         "reopen_closed_tab",
         WORKSPACE,

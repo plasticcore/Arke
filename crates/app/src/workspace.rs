@@ -126,6 +126,8 @@ actions!(
         /// Ctrl+Shift+P: the same box, searching commands.
         OpenCommandPalette,
         CloseTab,
+        /// Closes the other tabs on this tab's strip; pinned tabs stay.
+        CloseOtherTabs,
         NextTab,
         PrevTab,
         /// The tab that was in use before this one, back and forth (MRU).

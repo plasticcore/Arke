@@ -2789,6 +2789,24 @@ cmd.close_tab:
   uk: Закрити вкладку
   sk: Zavrieť kartu
   cs: Zavřít kartu
+cmd.close_other_tabs:
+  en: Close other tabs
+  zh-TW: 關閉其他分頁
+  zh-CN: 关闭其他标签页
+  de: Andere Registerkarten schließen
+  es: Cerrar otras pestañas
+  pt-BR: Fechar outras guias
+  ja: ほかのタブを閉じる
+  ru: "Закрыть другие вкладки"
+  fr: "Fermer les autres onglets"
+  ko: "다른 탭 닫기"
+  th: "ปิดแท็บอื่น"
+  vi: Đóng các thẻ khác
+  it: Chiudi le altre schede
+  pl: Zamknij inne karty
+  uk: Закрити інші вкладки
+  sk: Zavrieť ostatné karty
+  cs: Zavřít ostatní karty
 cmd.reopen_closed_tab:
   en: Reopen closed tab
   zh-TW: 重新開啟已關閉的分頁
