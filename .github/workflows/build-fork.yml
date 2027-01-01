@@ -54,20 +54,6 @@ jobs:
           if [ "$FAST" = "true" ]; then args+=(--fast); fi
           cargo xtask build "${args[@]}"
           ls -l dist dist-fast 2>/dev/null || true
-      # The single exe is named arke.exe, as the installer names it: Task Manager and the
-      # process list then show arke.exe instead of the versioned file name xtask gives it.
-      - name: name the portable exe arke.exe
-        shell: bash
-        env:
-          FAST: ${{ inputs.fast }}
-        run: |
-          dir=dist
-          if [ "$FAST" = "true" ]; then dir=dist-fast; fi
-          exe=$(find "$dir" -maxdepth 1 -name 'arke-*.exe' ! -name '*-setup.exe' | head -n 1)
-          test -n "$exe"
-          cp "$exe" "$dir/arke.exe"
-          (cd "$dir" && sha256sum arke.exe > arke.exe.sha256)
-          ls -l "$dir/arke.exe"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.fast
         with:
